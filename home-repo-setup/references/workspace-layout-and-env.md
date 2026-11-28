@@ -67,7 +67,7 @@
    - `settings.search.exclude` 排除 `**/node_modules`、`**/target`、`**/dist`、`outputs/**`。
 2. **`<org>-with-refs.code-workspace`（排查上游依赖/联调时按需打开）**：
    - 在主配置基础上追加 `../_ref-common` 与 `../_ref-teams`；
-   - 显式配置只读保护：
+   - 仅设只读保护还不够——若不排除后台索引，IDE 仍会对参考目录下的几十个子仓启动文件监听、Git 轮询和 Maven/Java 自动导入编译。建议同时配齐 5 组防误改与防资源占用配置：
 
 ```json
 {
@@ -75,10 +75,37 @@
     "files.readonlyInclude": {
       "../_ref-common/**": true,
       "../_ref-teams/**": true
-    }
+    },
+    "files.watcherExclude": {
+      "**/node_modules/**": true,
+      "**/target/**": true,
+      "**/dist/**": true,
+      "**/_ref-common/**": true,
+      "**/_ref-teams/**": true
+    },
+    "search.exclude": {
+      "**/node_modules": true,
+      "**/target": true,
+      "**/dist": true,
+      "outputs/**": true,
+      "**/_ref-common/**": true,
+      "**/_ref-teams/**": true
+    },
+    "java.import.exclusions": [
+      "**/node_modules/**",
+      "**/.metadata/**",
+      "**/archetype-resources/**",
+      "**/META-INF/maven/**",
+      "**/_ref-common/**",
+      "**/_ref-teams/**"
+    ],
+    "git.repositoryScanMaxDepth": 0
   }
 }
 ```
+
+- **原理解释**：活跃业务仓与 `_home` 位于工作区顶层（深度 0），而 `_ref-*` 内各参考仓的 `.git` 位于下一级目录（深度 1）；设 `git.repositoryScanMaxDepth: 0` 刚好只跟踪本组仓库，自动忽略全部参考子仓；全局搜索默认跳过 `_ref-*`，真需检索参考仓时在搜索框手动指定目录即可。
+- **IntelliJ IDEA 场景**：不直接打开工作区父目录，按单仓打开目标业务项目；若确需挂入 `_ref-*` 对照源码，将其标为 `Excluded`（或关闭 Maven 自动导入），避免全量建索引。
 
 ## 4. Windows 与 Git 协作避坑
 
