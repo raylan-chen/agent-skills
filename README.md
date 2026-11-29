@@ -1,16 +1,16 @@
 # agent-skills
 
-个人及团队日常使用的 AI Coding Agent Skills 集合，兼容遵循 `.agents/skills` / `SKILL.md` 规范的 Agent Harness（如 Claude Code、Codex、Antigravity、Cursor 等）。
+个人日常探索与实践沉淀的 AI Coding Agent Skills 集合，兼容遵循 `.agents/skills` / `SKILL.md` 规范的 Agent Harness（如 Claude Code、Codex、Antigravity、Cursor 等）。
 
 仓库包含两部分内容：
-- **自研与团队实践定制 Skills（4 个）**：围绕多仓库工作区管理、需求与原型可行性审查、代码排版整理、开发自测与提测交接沉淀的中文工程技能。
+- **个人实践沉淀 Skills（4 个）**：围绕多仓库工作区管理、需求与原型可行性审查、代码排版整理、开发自测与提测交接探索沉淀的中文工程技能。
 - **精选引入的外部开源 Skills（16 个）**：收录自社区优秀开源 Skill 仓库，按需组合用于规划拆解、领域建模、TDD 实现、双轴代码审查、架构深化与可视化讲解。
 
 ---
 
 ## 技能总览
 
-### 一、自研与实践定制 Skills
+### 一、个人实践沉淀 Skills
 
 | Skill | 定位与核心能力 | 参考来源 |
 | --- | --- | --- |
@@ -100,7 +100,7 @@
 
 ### 方法论与文章参考
 
-自研 Skills 在方法设计上吸收了以下公开文章的实践经验，并结合团队协作场景做了本地化裁剪：
+个人实践沉淀的 Skills 在方法设计上吸收了以下公开文章的经验，并结合日常开发探索做了本地化裁剪：
 
 | 参考文章 / 资料 | 链接 | 关联 Skill | 主要借鉴内容 |
 | --- | --- | --- | --- |

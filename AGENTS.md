@@ -1,11 +1,11 @@
 # AGENTS.md
 
-本仓库（`agent-skills`）是跨项目复用的 AI Coding Agent Skills 集合，包含自研/实践定制技能与精选引入的外部开源技能。完整技能清单与外部出处索引见 [README.md](README.md)。
+本仓库（`agent-skills`）是跨项目复用的 AI Coding Agent Skills 集合，包含个人实践沉淀的技能与精选引入的外部开源技能。完整技能清单与外部出处索引见 [README.md](README.md)。
 
 ## 目录与结构约定
 
 - 每个 Skill 位于仓库根目录下独立的 `<skill-name>/` 目录（kebab-case 命名），必须包含 `SKILL.md` 与规范的 YAML frontmatter（`name`、`description`；仅限用户手动触发的技能声明 `disable-model-invocation: true`）。
-- 自研技能采用渐进式披露：`SKILL.md` 聚焦职责边界与核心流程，细则、模板与专题规则下沉至 `<skill-name>/references/`。
+- 个人维护的技能采用渐进式披露：`SKILL.md` 聚焦职责边界与核心流程，细则、模板与专题规则下沉至 `<skill-name>/references/`。
 - 若维护 `agents/openai.yaml`，其 `display_name`、`short_description` 与 `policy.allow_implicit_invocation` 必须与同目录 `SKILL.md` 保持一致，避免复制模板遗留旧名称或错误描述。
 - 不在本文件或 `README.md` 的说明文本中硬编码易漂移的统计数字，除非同步维护对应清单。
 
@@ -16,7 +16,7 @@
 1. **引入外部开源 Skill**：
    - 必须在 [README.md](README.md) 中注明原作者/维护者、上游仓库名与完整可访问链接；
    - 默认保持上游源码完整，不随意魔改；如确需本地化改造，须在 `SKILL.md` 顶部及 `README.md` 中显式注明上游出处与改造说明。
-2. **自研 Skill 借鉴外部文章、文献或方法论**：
+2. **个人编写/整理的 Skill 借鉴外部文章、文献或方法论**：
    - 凡有明确出处的参考资料，必须在对应 `SKILL.md`（如“参考与引用”或“方法参考”章节）以及 [README.md](README.md) 的参考清单中同步注明**标题、参考链接或文献出处**（书名/作者/章节）与主要借鉴范围；
    - 外部链接与文献信息必须经过核实，**严禁**凭记忆编造 URL、虚构作者或伪造核读结论。
 3. **难以追溯单一文献的工程经验**：
@@ -28,7 +28,7 @@
   - 任何密钥、Token、密码、内部账号或真实业务敏感数据；
   - 本机绝对路径、特定私有仓库的本地目录名或强绑定单一私有项目的业务规则；
   - 临时草稿、导出产物、大体积二进制文件或 IDE 本机残留配置。
-- 自研 Skill 应保持项目无关与技术栈边界清晰，不把来源项目的工具链习惯或私有约定硬编码为全局默认。
+- 个人维护的 Skill 应保持项目无关与技术栈边界清晰，不把来源项目的工具链习惯或私有约定硬编码为全局默认。
 
 ## 变更同步与提交前自检
 
