@@ -18,6 +18,7 @@ _home/
 │   ├── architecture.md              # 跨仓全景拓扑、端口/存储、账户域与跨仓术语边界
 │   ├── repos.md                     # 全量本地目录 ↔ 远端 Git 地址映射与操作边界
 │   ├── local-env.md                 # 本机工具链、缓存目录、构建与编码事实
+│   ├── frontend-guidelines.md       # 可选：跨仓前端/专项共通工程基线（不与仓内 linter 冲突）
 │   ├── agents/                      # 可选：外部工程 Skills 适配器（issue-tracker.md / domain.md）
 │   └── <exception-repo>/            # 可选：显式例外托管的单仓文档（仅用于不污染老仓历史场景）
 ├── requirements/                    # 跨仓需求与第三方接口资料（仅追踪轻量文本，大附件进 .gitignore）
@@ -123,7 +124,21 @@ __pycache__/
 2. **业务仓本机路径泄漏**：扫描业务仓 `AGENTS.md`、`README.md` 与 `docs/rules/project/` 是否残留旧目录名或本机路径（如 `../_ref-*`、`_home/`、本机盘符绝对路径、历史重组前的旧父目录名）。
 3. **跨仓团队规范基线一致性**：比对多个同技术栈业务仓共享只读规范目录（如 `docs/rules/team/`）的文件集与 SHA256 哈希，识别缺失文件与内容分叉。
 
-## 6. 上帝视角评审与 Commit 前验收清单
+## 6. 日常增量更新同步矩阵
+
+执行 `_home` 增量维护时，按变更类型核对联动文件与必跑校验，避免“只改一处、其余漂移”：
+
+| 变更类型 | 必须同步检查/更新的文件 | 变更后必跑校验 |
+| --- | --- | --- |
+| **新增 / 下线 / 重命名活跃业务仓** | `AGENTS.md`（路由表 + 构建顺序）、`docs/repos.md`、`docs/architecture.md`、`docs/local-env.md`、`docs/agents/domain.md`、`*.code-workspace`、`tooling/check-workspace.*` | 全仓旧名扫描（0 残留）+ Markdown 断链 + Workspace JSON 校验 + `check-workspace` |
+| **新增 / 移除只读参考仓（`_ref-*`）** | `docs/repos.md`（远程地址与分类）；若涉及包管理器差异补 `docs/local-env.md` | Markdown 断链校验 |
+| **更新跨仓架构联动或术语边界** | `docs/architecture.md`；核对是否写了易变底层实现细节 | Markdown 断链校验 |
+| **新增 / 更新跨仓专项基线文档**（如前端/安全/构建基线） | 新文档本身 + `docs/README.md` 登记 + `AGENTS.md` 1 行入口指针 | 先核对各业务仓真实配置（防冲突）+ Markdown 断链校验 |
+| **重拉 / 增删共享 Skills** | `.agents/skills/` + `skills-lock.json` + 按需核对 `docs/agents/*` 适配器（不在 `AGENTS.md` 抄技能表） | 扫描 Skills 断链依赖与跨平台命令兼容性 |
+| **调整 `.gitignore` 或新增 `requirements/` 资料** | `.gitignore` + `requirements/README.md`（若有新专题目录） | `git ls-files --others --exclude-standard` 预览追踪集合体积与扩展名（0 二进制/临时目录泄漏） |
+| **调整 IDE 排除项或工作区设置** | `<org>.code-workspace` / `<org>-with-refs.code-workspace` | JSON 语法校验 + 挂载目录存在性校验 |
+
+## 7. 上帝视角评审与 Commit 前验收清单
 
 对存量或新建 Home Repo 执行评审/交付验收时，逐项核查并如实报告结果：
 
