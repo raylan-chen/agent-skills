@@ -98,6 +98,14 @@
 | **humanlayer/skills** | HumanLayer | <https://github.com/humanlayer/skills> | `show-me`（1 个） |
 | **unclebob/ub-mode** | Robert C. Martin (Uncle Bob) | <https://github.com/unclebob/ub-mode> | `ub-mode`（1 个）；配套工具：[`crapper`](https://github.com/unclebob/crapper)、[`dryer`](https://github.com/unclebob/dryer)、[`mutator`](https://github.com/unclebob/mutator) |
 
+### 外部 Agent Harness 收录
+
+以下项目以完整 CLI / 工作区框架形态运行（需在目标仓库初始化目录与脚本，不适合作为独立 Skill 目录直接拷贝），仅在此作索引记录：
+
+| 项目 | 作者 / 维护者 | 仓库与文档 | 定位与简要说明 |
+| --- | --- | --- | --- |
+| **mindfold-ai/Trellis** | Mindfold LLC (`mindfold-ai`) | [GitHub](https://github.com/mindfold-ai/Trellis) · [中文文档](https://docs.trytrellis.app/zh) | 开源多平台 AI 编码工程化框架（Agent Harness，AGPL-3.0）。通过 CLI（`npm install -g @mindfoldhq/trellis@latest`、`trellis init`）在仓库内沉淀 `.trellis/` 规范、任务上下文与跨会话记忆，以 Plan → Implement → Verify → Finish 闭环驱动 Coding Agent。 |
+
 ### 方法论与文章参考
 
 个人实践沉淀的 Skills 在方法设计上吸收了以下公开文章的经验，并结合日常开发探索做了本地化裁剪：
