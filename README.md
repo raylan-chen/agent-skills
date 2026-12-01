@@ -16,7 +16,7 @@
 | --- | --- | --- |
 | [`home-repo`](home-repo/SKILL.md) | 基于 Home Repo Pattern 全生命周期管理本地多仓库工作区（初始化/重构、日常增量同步、健康巡检与防本机路径泄漏） | [The Home Repo Pattern](https://www.aihero.dev/the-home-repo-pattern)、[mattpocock/skills](https://github.com/mattpocock/skills) |
 | [`prototype-feasibility`](prototype-feasibility/SKILL.md) | 审查 AI 或人工原型及文字需求的业务价值、数据可得性与操作闭环，并按需整理功能清单、业务细则与技术方案 | 详见下方[方法论与文章参考](#方法论与文章参考)（3 篇） |
-| [`dev-acceptance`](dev-acceptance/SKILL.md) | 对已完成的前后端变更执行开发自测与提测交接，追踪“功能 → 规则 → 方案 → 场景 → 证据”，核查跨仓影响并披露未验证范围 | 详见下方[方法论与文章参考](#方法论与文章参考)（3 篇） |
+| [`dev-acceptance`](dev-acceptance/SKILL.md) | 设计验收用例、评估测试覆盖，或执行专项开发自测与需求验收并交付带证据的清单 | 详见下方[方法论与文章参考](#方法论与文章参考)（3 篇） |
 | [`format-code`](format-code/SKILL.md) | 项目无关的代码排版、可读性整理与方法结构优化（含 Java、JS/TS/React、MyBatis XML、持久化映射专题），严格保持运行行为不变 | 工程实践沉淀（借鉴业界通用的代码整洁、可读性与语言规范智慧，无单一可追溯文献） |
 
 ### 二、引入的外部开源 Skills
@@ -70,7 +70,7 @@
 各 Skill 均支持单点调用，不强制绑定整条流水线；常见组合方式如下：
 
 1. **多仓日常开发交付链路（中文实践）**：
-   `home-repo`（工作区与跨仓骨架） → `prototype-feasibility`（原型可行性审查 / 需求设计整理） → 业务编码 → `format-code`（可读性与排版整理） → `dev-acceptance`（开发自测与提测交接）
+   `home-repo`（工作区与跨仓骨架） → `prototype-feasibility`（原型可行性审查 / 需求设计整理） → 业务编码 → `format-code`（可读性与排版整理） → `dev-acceptance`（按需设计验收用例、补齐覆盖或交付验收清单）
 2. **Spec 驱动工程链路（Matt Pocock 工作流）**：
    `wayfinder` / `grill-me` / `grill-with-docs`（澄清与建模） → `to-spec`（产出规格） → `to-tickets`（垂直切片拆单） → `implement` / `implement-spec` + `tdd`（实现与测试） → `code-review`（双轴审查）
 3. **架构治理与代码理解**：
