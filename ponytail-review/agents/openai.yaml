@@ -1,0 +1,3 @@
+interface:
+  display_name: "Ponytail Review"
+  short_description: "Senior-dev quality review of a diff and callers"

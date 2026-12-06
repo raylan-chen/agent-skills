@@ -4,7 +4,7 @@
 
 仓库包含两部分内容：
 - **个人实践沉淀 Skills（4 个）**：围绕多仓库工作区管理、需求与原型可行性审查、代码排版整理、开发自测与提测交接探索沉淀的中文工程技能。
-- **精选引入的外部开源 Skills（16 个）**：收录自社区优秀开源 Skill 仓库，按需组合用于规划拆解、领域建模、TDD 实现、双轴代码审查、架构深化与可视化讲解。
+- **精选引入的外部开源 Skills（19 个）**：收录自社区优秀开源 Skill 仓库，按需组合用于规划拆解、领域建模、TDD 实现、双轴代码审查、生产风险体检、克制编码、架构深化与可视化讲解。
 
 ---
 
@@ -63,6 +63,17 @@
 | --- | --- | --- |
 | [`ub-mode`](ub-mode/SKILL.md) | 以 **First Make it Work → Then Make it Right → Follow Practice** 为纲的精简工程原则集（含 Laziness Protocol、TDD、第一性原理重设计、根因修复、上下文守护与小步提交） | [`unclebob/crapper`](https://github.com/unclebob/crapper)（CRAP < 10）、[`unclebob/dryer`](https://github.com/unclebob/dryer)（重复度检测）、[`unclebob/mutator`](https://github.com/unclebob/mutator)（变异测试） |
 
+#### 4. 来自 [`DietrichGebert/ponytail`](https://github.com/DietrichGebert/ponytail)（3 个）
+
+> 作者：Dietrich Gebert  
+> 仓库地址：<https://github.com/DietrichGebert/ponytail>（MIT）
+
+| Skill | 定位与核心能力 | 调用方式 |
+| --- | --- | --- |
+| [`ponytail`](ponytail/SKILL.md) | “懒惰高级开发”编码模式（支持 `lite` / `full` / `ultra`）：优先复用现有代码与标准库、拒绝过度设计，同时保留边界校验、安全、错误处理与非平凡逻辑的小测试 | 自动触发 / 显式调用 |
+| [`ponytail-review`](ponytail-review/SKILL.md) | 生产值班视角的变更质量审查（只读）：不只看 diff，强制追查调用方与数据流，按 Bug、安全/数据丢失、并发负载、缺测试、性能与精简 6 维输出四段式编号报告 | 自动触发 / 显式调用 |
+| [`ponytail-audit`](ponytail-audit/SKILL.md) | 面向整仓或指定模块的健康度审计（只读）：梳理入口、核心链路与假设负载，输出按严重度排序的问题与可删冗余估算 | 自动触发 / 显式调用 |
+
 ---
 
 ## 常见组合工作流（按需选用）
@@ -74,7 +85,7 @@
 2. **Spec 驱动工程链路（Matt Pocock 工作流）**：
    `wayfinder` / `grill-me` / `grill-with-docs`（澄清与建模） → `to-spec`（产出规格） → `to-tickets`（垂直切片拆单） → `implement` / `implement-spec` + `tdd`（实现与测试） → `code-review`（双轴审查）
 3. **架构治理与代码理解**：
-   `improve-codebase-architecture` + `codebase-design` + `domain-modeling`（架构深化）；`show-me`（快速可视化梳理结构与调用链）；`ub-mode`（严格工程纪律约束）
+   `improve-codebase-architecture` + `codebase-design` + `domain-modeling`（架构深化）；`ponytail-audit`（全仓/模块生产风险与冗余体检）；`ponytail-review`（变更调用链影响与线上风险审查，与 `code-review` 互补）；`show-me`（快速可视化梳理结构与调用链）；`ponytail` / `ub-mode`（克制编码与严格工程纪律约束）
 
 ---
 
@@ -97,6 +108,7 @@
 | **mattpocock/skills** | Matt Pocock (AI Hero) | <https://github.com/mattpocock/skills> | `code-review`、`codebase-design`、`domain-modeling`、`grill-me`、`grill-with-docs`、`grilling`、`implement`、`implement-spec`、`improve-codebase-architecture`、`research`、`tdd`、`to-spec`、`to-tickets`、`wayfinder`（共 14 个）；`home-repo` 亦参考其套件适配方式 |
 | **humanlayer/skills** | HumanLayer | <https://github.com/humanlayer/skills> | `show-me`（1 个） |
 | **unclebob/ub-mode** | Robert C. Martin (Uncle Bob) | <https://github.com/unclebob/ub-mode> | `ub-mode`（1 个）；配套工具：[`crapper`](https://github.com/unclebob/crapper)、[`dryer`](https://github.com/unclebob/dryer)、[`mutator`](https://github.com/unclebob/mutator) |
+| **DietrichGebert/ponytail** | Dietrich Gebert | <https://github.com/DietrichGebert/ponytail> | `ponytail`、`ponytail-review`、`ponytail-audit`（共 3 个） |
 
 ### 外部 Agent Harness 收录
 
