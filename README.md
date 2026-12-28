@@ -3,7 +3,7 @@
 个人日常探索与实践沉淀的 AI Coding Agent Skills 集合，兼容遵循 `.agents/skills` / `SKILL.md` 规范的 Agent Harness（如 Claude Code、Codex、Antigravity、Cursor 等）。
 
 仓库包含两部分内容：
-- **个人实践沉淀 Skills（4 个）**：围绕多仓库工作区管理、需求与原型可行性审查、代码排版整理、开发自测与提测交接探索沉淀的中文工程技能。
+- **个人实践沉淀 Skills（6 个）**：围绕多仓库工作区管理、需求与原型可行性审查、代码排版整理、存量链路无损重构、多视角评审修复闭环、开发自测与提测交接探索沉淀的中文工程技能。
 - **精选引入的外部开源 Skills（19 个）**：收录自社区优秀开源 Skill 仓库，按需组合用于规划拆解、领域建模、TDD 实现、双轴代码审查、生产风险体检、克制编码、架构深化与可视化讲解。
 
 ---
@@ -18,6 +18,8 @@
 | [`prototype-feasibility`](prototype-feasibility/SKILL.md) | 审查 AI 或人工原型及文字需求的业务价值、数据可得性与操作闭环，并按需整理功能清单、业务细则与技术方案 | 详见下方[方法论与文章参考](#方法论与文章参考)（3 篇） |
 | [`dev-acceptance`](dev-acceptance/SKILL.md) | 设计验收用例、评估测试覆盖，或执行专项开发自测与需求验收并交付带证据的清单 | 详见下方[方法论与文章参考](#方法论与文章参考)（3 篇） |
 | [`format-code`](format-code/SKILL.md) | 项目无关的代码排版、可读性整理与方法结构优化（含 Java、JS/TS/React、MyBatis XML、持久化映射专题），严格保持运行行为不变 | 工程实践沉淀（借鉴业界通用的代码整洁、可读性与语言规范智慧，无单一可追溯文献） |
+| [`safe-refactor`](safe-refactor/SKILL.md) | 存量方法、接口调用链与子系统框架的诊断及语义无损重构（四维扫描与 ROI 克制、线上只读 SQL 实证、混合型 TDD、分批绞杀、真库回归与双向棘轮守卫） | 工程实践沉淀（借鉴 Michael Feathers *Working Effectively with Legacy Code* 特征测试/接缝与 Martin Fowler Strangler Fig 渐进演进原则） |
+| [`review-and-fix`](review-and-fix/SKILL.md) | 轻量多视角评审与自动修复闭环：按改动风险与大 Diff 规模路由 `code-review` / `ponytail-review`，完成去噪裁决、落地修复、补齐保护单测与二次回归 | 编排复用 [`code-review`](code-review/SKILL.md)（`mattpocock/skills`）与 [`ponytail-review`](ponytail-review/SKILL.md)（`DietrichGebert/ponytail`） |
 
 ### 二、引入的外部开源 Skills
 
@@ -86,6 +88,8 @@
    `wayfinder` / `grill-me` / `grill-with-docs`（澄清与建模） → `to-spec`（产出规格） → `to-tickets`（垂直切片拆单） → `implement` / `implement-spec` + `tdd`（实现与测试） → `code-review`（双轴审查）
 3. **架构治理与代码理解**：
    `improve-codebase-architecture` + `codebase-design` + `domain-modeling`（架构深化）；`ponytail-audit`（全仓/模块生产风险与冗余体检）；`ponytail-review`（变更调用链影响与线上风险审查，与 `code-review` 互补）；`show-me`（快速可视化梳理结构与调用链）；`ponytail` / `ub-mode`（克制编码与严格工程纪律约束）
+4. **存量重构与评审修复闭环**：
+   `safe-refactor`（入口四维诊断、线上实证、混合型 TDD / 分批小步绞杀与棘轮守卫） → `review-and-fix`（里程碑 `ponytail-review` / 收官双轴或三路并行评审 + 自动修复与二次回归）
 
 ---
 
@@ -129,12 +133,12 @@
 | **How the Claude Code team thinks about verification** | <https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/> | `dev-acceptance`、`prototype-feasibility` | 以可验证的真实运行结果判断完成、性质/差分验证与检查本身的可信度 |
 | **3 个月用Harness重构90万行旧项目：实战经验与踩坑总结** | <https://mp.weixin.qq.com/s/WK8AoYuk23T9yRJ0GPj4qQ> | `dev-acceptance`、`prototype-feasibility` | 验收标准前置、设计前复用检查、覆盖率不等于测试质量、增量变异与耗时控制、人工聚焦关键分歧 |
 
-> 注：[`format-code`](format-code/SKILL.md) 同样吸收了大量社区前人在代码整洁、可读性整理、方法结构拆解及 Java / 前端 / 持久化映射等生态中的通用工程智慧，因系多方实践长期融合沉淀，无单一可一一对应的参考文献，在此一并致谢。
+> 注：[`format-code`](format-code/SKILL.md)、[`safe-refactor`](safe-refactor/SKILL.md) 与 [`review-and-fix`](review-and-fix/SKILL.md) 同样吸收了社区前人在代码整洁、存量重构、评审修复与测试守卫等实践中的通用工程智慧，除下方列出的经典著作概念与被编排 Skill 外无单一可一一对应的参考文献，在此一并致谢。
 
-此外，引入的部分工程 Skills 在内部还引用了以下经典软件工程著作中的概念：
-- **Martin Fowler** — *Refactoring*（第 3 章代码坏味道基线，见 [`code-review`](code-review/SKILL.md)）
+此外，仓库内部分工程 Skills 在内部还引用了以下经典软件工程著作与模式概念：
+- **Martin Fowler** — *Refactoring*（第 3 章代码坏味道基线，见 [`code-review`](code-review/SKILL.md)）及 Strangler Fig 渐进演进模式（见 [`safe-refactor`](safe-refactor/SKILL.md)）
 - **John Ousterhout** — *A Philosophy of Software Design*（深度模块、Design It Twice，见 [`codebase-design`](codebase-design/SKILL.md) 与 [`DESIGN-IT-TWICE.md`](codebase-design/DESIGN-IT-TWICE.md)）
-- **Michael Feathers** — *Working Effectively with Legacy Code*（Seam 接缝概念，见 [`codebase-design`](codebase-design/SKILL.md) 与 [`tdd`](tdd/SKILL.md)）
+- **Michael Feathers** — *Working Effectively with Legacy Code*（Seam 接缝与特征测试概念，见 [`codebase-design`](codebase-design/SKILL.md)、[`tdd`](tdd/SKILL.md) 与 [`safe-refactor`](safe-refactor/SKILL.md)）
 
 ---
 
