@@ -18,8 +18,8 @@
 | [`prototype-feasibility`](prototype-feasibility/SKILL.md) | 审查 AI 或人工原型及文字需求的业务价值、数据可得性与操作闭环，并按需整理功能清单、业务细则与技术方案 | 详见下方[方法论与文章参考](#方法论与文章参考)（3 篇） |
 | [`dev-acceptance`](dev-acceptance/SKILL.md) | 设计验收用例、评估测试覆盖，或执行专项开发自测与需求验收并交付带证据的清单 | 详见下方[方法论与文章参考](#方法论与文章参考)（3 篇） |
 | [`format-code`](format-code/SKILL.md) | 项目无关的代码排版、可读性整理与方法结构优化（含 Java、JS/TS/React、MyBatis XML、持久化映射专题），严格保持运行行为不变 | 工程实践沉淀（借鉴业界通用的代码整洁、可读性与语言规范智慧，无单一可追溯文献） |
-| [`safe-refactor`](safe-refactor/SKILL.md) | 存量方法、接口调用链与子系统框架的诊断及语义无损重构（四维扫描与 ROI 克制、线上只读 SQL 实证、混合型 TDD、分批绞杀、真库回归与双向棘轮守卫） | 工程实践沉淀（借鉴 Michael Feathers *Working Effectively with Legacy Code* 特征测试/接缝与 Martin Fowler Strangler Fig 渐进演进原则） |
-| [`review-and-fix`](review-and-fix/SKILL.md) | 轻量多视角评审与自动修复闭环：按改动风险与大 Diff 规模路由 `code-review` / `ponytail-review`，完成去噪裁决、落地修复、补齐保护单测与二次回归 | 编排复用 [`code-review`](code-review/SKILL.md)（`mattpocock/skills`）与 [`ponytail-review`](ponytail-review/SKILL.md)（`DietrichGebert/ponytail`） |
+| [`safe-refactor`](safe-refactor/SKILL.md) | 项目无关的存量函数、调用链与子系统诊断及语义无损重构（四维扫描与 ROI 克制、现状实证、混合型 TDD、分批演进、真实边界回归与双向棘轮守卫） | 工程实践沉淀（借鉴 Michael Feathers *Working Effectively with Legacy Code* 特征测试/接缝与 Martin Fowler Strangler Fig 渐进演进原则） |
+| [`review-and-fix`](review-and-fix/SKILL.md) | 轻量多视角评审与自动修复闭环：按改动风险与大 Diff 规模路由多视角审查（优先复用 `code-review` / `ponytail-review`，亦可独立运行），完成去噪裁决、落地修复、补齐保护测试与二次回归 | 编排复用 [`code-review`](code-review/SKILL.md)（`mattpocock/skills`）与 [`ponytail-review`](ponytail-review/SKILL.md)（`DietrichGebert/ponytail`），支持独立运行 |
 
 ### 二、引入的外部开源 Skills
 
@@ -89,7 +89,7 @@
 3. **架构治理与代码理解**：
    `improve-codebase-architecture` + `codebase-design` + `domain-modeling`（架构深化）；`ponytail-audit`（全仓/模块生产风险与冗余体检）；`ponytail-review`（变更调用链影响与线上风险审查，与 `code-review` 互补）；`show-me`（快速可视化梳理结构与调用链）；`ponytail` / `ub-mode`（克制编码与严格工程纪律约束）
 4. **存量重构与评审修复闭环**：
-   `safe-refactor`（入口四维诊断、线上实证、混合型 TDD / 分批小步绞杀与棘轮守卫） → `review-and-fix`（里程碑 `ponytail-review` / 收官双轴或三路并行评审 + 自动修复与二次回归）
+   `safe-refactor`（入口四维诊断、现状实证、混合型 TDD / 分批小步演进与棘轮守卫） → `review-and-fix`（里程碑深度风险复核 / 收官双轴或三路评审 + 自动修复与二次回归）
 
 ---
 
