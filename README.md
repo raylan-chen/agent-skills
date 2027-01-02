@@ -3,7 +3,7 @@
 个人日常探索与实践沉淀的 AI Coding Agent Skills 集合，兼容遵循 `.agents/skills` / `SKILL.md` 规范的 Agent Harness（如 Claude Code、Codex、Antigravity、Cursor 等）。
 
 仓库包含两部分内容：
-- **个人实践沉淀 Skills（7 个）**：围绕多仓库工作区管理、需求与原型可行性审查、项目文档与低熵活图谱治理、代码排版整理、存量链路无损重构、多视角评审修复闭环、开发自测与提测交接探索沉淀的中文工程技能。
+- **个人实践沉淀 Skills（8 个）**：围绕多仓库工作区管理、需求与原型可行性审查、项目文档与低熵活图谱治理、代码排版整理、已有 Web 界面降噪优化、存量链路无损重构、多视角评审修复闭环、开发自测与提测交接探索沉淀的中文工程技能。
 - **精选引入的外部开源 Skills（19 个）**：收录自社区优秀开源 Skill 仓库，按需组合用于规划拆解、领域建模、TDD 实现、双轴代码审查、生产风险体检、克制编码、架构深化与可视化讲解。
 
 ---
@@ -20,7 +20,8 @@
 | [`format-code`](format-code/SKILL.md) | 项目无关的代码排版、可读性整理与方法结构优化（含 Java、JS/TS/React、MyBatis XML、持久化映射专题），严格保持运行行为不变 | 工程实践沉淀（借鉴业界通用的代码整洁、可读性与语言规范智慧，无单一可追溯文献） |
 | [`project-docs`](project-docs/SKILL.md) | 初始化和治理代码仓库开发文档，含目录入口规划、存量核对重构，以及面向高复杂核心链路的「主干图 + 源码/存储着陆表 + 高危规则局部放大」低熵活图谱指南（[`living-diagrams.md`](project-docs/references/living-diagrams.md)） | 工程实践沉淀，低熵活图谱与纯文本图上协作约定借鉴自 [`liupengfeiCk/arch-model`](https://github.com/liupengfeiCk/arch-model) |
 | [`safe-refactor`](safe-refactor/SKILL.md) | 项目无关的存量函数、调用链与子系统诊断及语义无损重构（四维扫描与骨架归并、归零推演与复杂度四分账本、ROI 克制、现状实证、混合型 TDD、分批演进、真实边界回归与双向棘轮守卫） | 工程实践沉淀，借鉴 Michael Feathers、Martin Fowler、Fred Brooks / David Parnas / John Ousterhout 经典方法与 [`liupengfeiCk/arch-model`](https://github.com/liupengfeiCk/arch-model) |
-| [`review-and-fix`](review-and-fix/SKILL.md) | 轻量多视角评审与自动修复闭环：按改动风险与大 Diff 规模路由多视角审查（优先复用 `code-review` / `ponytail-review`，亦可独立运行），执行源码本体真收敛核验、高危核心规则分级精审提示、落地修复、补齐保护测试与二次回归 | 编排复用 [`code-review`](code-review/SKILL.md)（`mattpocock/skills`）与 [`ponytail-review`](ponytail-review/SKILL.md)（`DietrichGebert/ponytail`），真收敛核验借鉴自 [`liupengfeiCk/arch-model`](https://github.com/liupengfeiCk/arch-model) |
+| [`review-and-fix`](review-and-fix/SKILL.md) | 轻量多视角评审与自动修复闭环：按改动风险与大 Diff 规模路由多视角审查（优先复用 `code-review` / `ponytail-review`，亦可独立运行），执行源码本体真收敛核验、未上线分支零历史兼容检查、高危核心规则分级精审提示、落地修复、补齐保护测试与二次回归 | 编排复用 [`code-review`](code-review/SKILL.md)（`mattpocock/skills`）与 [`ponytail-review`](ponytail-review/SKILL.md)（`DietrichGebert/ponytail`），真收敛核验借鉴自 [`liupengfeiCk/arch-model`](https://github.com/liupengfeiCk/arch-model) |
+| [`frontend-ui-refinement`](frontend-ui-refinement/SKILL.md) | 优化已有 Web 界面的视觉与交互（含信息过载原型选型前置、强调色预算、高频直显/低频收拢/空项压扁、去编码化与业务术语统一，以及分步表单/宽表列宽/卡片留白/下拉浮层/日期控件等复验场景 [`review-scenarios.md`](frontend-ui-refinement/references/review-scenarios.md)） | 工程实践沉淀；可访问性指引参考 [WAI-ARIA 单选下拉示例](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/examples/combobox-select-only/) 与 [WCAG 非文本对比度](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html) |
 
 ### 二、引入的外部开源 Skills
 
